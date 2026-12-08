@@ -1,15 +1,3 @@
-"""
-One-command finalisation (run from anywhere):   python tools/finalize.py
-
-1. Waits until the ResNet-18-from-scratch ablation has finished all 8 epochs
-   (results/logs/history_resnet18_scratch.json -> completed_epochs == 8).
-2. Rebuilds AI4201_Project.ipynb (incl. ablation narrative) and executes it in place (~20 min on CPU;
-   this re-measures CPU latency with the CPU otherwise idle and regenerates every figure/table in results/).
-3. Fills the README results placeholders.
-4. Renders the PDFs (docs/build_docs.py fills the remaining {{...}} cells of the report).
-5. Rebuilds docs/D8_Presentation.pptx (needs Node.js; uses tools/node_modules/pptxgenjs).
-Close other heavy programs while it runs so the latency numbers are clean.
-"""
 import csv
 import json
 import os
