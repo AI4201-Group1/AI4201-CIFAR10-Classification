@@ -56,7 +56,7 @@ Requirements: Python 3.13 (3.10 or later should work), about 1 GB of disk space.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate            # Windows   |   source .venv/bin/activate  (Linux/macOS)
+.venv\Scripts\activate              |   source .venv/bin/activate  (Linux/macOS)
 pip install -r requirements.txt
 ```
 
@@ -83,7 +83,7 @@ a percent.
 ## 5. Inference
 
 ```bash
-python predict.py --image my_photo.jpg           # any RGB image; resized to 32×32
+python predict.py --image my_photo.jpg           
 python predict.py --demo 12                       # 12 random unseen test images
 python predict.py --evaluate                      # full test set → 93.50 % accuracy
 ```
