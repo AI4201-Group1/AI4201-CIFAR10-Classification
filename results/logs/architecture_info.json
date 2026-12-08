@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "params": 268650,
+    "macs": 1885440
+  },
+  "custom": {
+    "params": 2659402,
+    "macs": 117117952
+  },
+  "resnet18": {
+    "params": 11173962,
+    "macs": 555422720
+  }
+}

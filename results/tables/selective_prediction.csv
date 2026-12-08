@@ -1,0 +1,6 @@
+Target accuracy (val),Threshold τ (val),Test coverage,Test accuracy on accepted,Deferred to fallback
+95.0 %,0.5104,97.3 %,94.98 %,270
+97.0 %,0.7087,91.5 %,96.89 %,845
+98.0 %,0.8377,86.1 %,98.08 %,1388
+99.0 %,0.9292,79.2 %,99.13 %,2084
+99.5 %,0.9674,72.2 %,99.65 %,2783

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>D1 — Project Proposal</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">@page { size: A4; margin: 17mm 16mm 17mm 16mm; @bottom-center { content: counter(page); } }body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 10.8pt; line-height: 1.4; color: #1a1f2e; max-width: none; margin: 0; }h1 { font-family: Cambria, Georgia, serif; font-size: 15pt; color: #14213d; margin: 14px 0 5px; page-break-after: avoid; }h2 { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #14213d; margin: 10px 0 4px; page-break-after: avoid; }p { margin: 4px 0 6px; text-align: justify; }table { border-collapse: collapse; margin: 6px auto 8px; font-size: 8.6pt; page-break-inside: avoid; }th { background: #14213d; color: #fff; padding: 3px 5px; text-align: left; }td { border-bottom: 1px solid #d5dae3; padding: 2.5px 5px; vertical-align: top; }tr:nth-child(even) td { background: #f4f6fa; }figure { margin: 6px 0 8px; text-align: center; page-break-inside: avoid; }figure img, p > img { max-width: 100%; }figcaption, .caption p { font-size: 8.8pt; color: #4a5266; text-align: center; margin-top: 2px; }code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: #f1f3f7; padding: 0 2px; }pre { background: #f1f3f7; padding: 6px; font-size: 8.6pt; white-space: pre-wrap; }.titlepage { text-align: center; page-break-after: always; padding-top: 70px; }.titlepage h1 { font-size: 22pt; margin: 30px 20px; border: none; }.titlepage p { text-align: center; }.titlepage table { font-size: 10.5pt; margin: 30px auto; }.appendix { page-break-before: always; }header#title-block-header { display: none; }.doc-title { text-align: center; }math { font-size: 105%; }header#title-block-header{display:block;text-align:center;} header#title-block-header .title{font-family:Cambria;font-size:18pt;color:#14213d;margin:0} header#title-block-header .subtitle{font-size:12pt;color:#4a5266;margin:2px 0 10px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">D1 — Project Proposal</h1>
+<p class="subtitle">Natural Object Recognition on CIFAR-10 Using Custom
+CNNs and Transfer Learning</p>
+</header>
+<p><strong>Course:</strong> AI4201 Machine Learning for Engineering ·
+<strong>Track:</strong> A — Image Classification <strong>Team:</strong>
+Rawad Medhir, Mahmoud Salem, Hussain Munshi, Osama Albadi, Mohammed
+Alfaheid</p>
+<h2 id="problem-statement-and-engineering-motivation">1. Problem
+statement and engineering motivation</h2>
+<p>Mechatronic platforms such as mobile robots, inspection and sorting
+cells, and small UAVs often see objects as <strong>small, low-resolution
+crops</strong> from low-cost cameras, and must classify them on
+<strong>CPU-class hardware</strong>. The class decides the next action:
+slow down for an animal, keep a safe distance from a vehicle, or route
+an item. We will build and evaluate an image classifier that maps a
+32×32 RGB crop to one of ten object classes. We will also measure
+<em>when</em> it is wrong (per-class errors and calibrated confidence),
+so that a downstream controller can fall back to a safe behaviour.</p>
+<ul>
+<li><strong>Decision supported:</strong> class-dependent behaviour of a
+robot perception and planning stack.</li>
+<li><strong>User:</strong> the planning/control software and the
+engineer who validates it.</li>
+<li><strong>Target output:</strong> one of {plane, car, bird, cat, deer,
+dog, frog, horse, ship, truck} plus a confidence value.</li>
+</ul>
+<h2 id="dataset">2. Dataset</h2>
+<p><strong>CIFAR-10</strong> (Krizhevsky, 2009): 60,000 RGB images at
+32×32 px, 10 balanced classes (6,000 per class). It is public, free for
+research and education, and downloaded automatically by
+<code>torchvision</code>. <strong>Split plan:</strong> the official
+50,000 training images are divided into 45,000 train and 5,000
+validation images with seed 42. The official 10,000 test images are held
+out and used once. Normalization statistics are fitted on the training
+subset only. We will check for exact and near-duplicate leakage.</p>
+<h2 id="chosen-track-metrics-and-target">3. Chosen track, metrics and
+target</h2>
+<p>Track A (image classification). <strong>Metrics:</strong> accuracy,
+macro-F1, per-class precision/recall, and a confusion matrix. We will
+also report calibration (ECE) and CPU latency, because these matter for
+deployment. <strong>Target:</strong> above 90 % test accuracy within a
+CPU budget of no more than 10 epochs per model.</p>
+<h2 id="proposed-baselines">4. Proposed baselines</h2>
+<ol type="1">
+<li>Majority-class predictor (the 10 % floor).</li>
+<li>PCA + multinomial logistic regression on raw pixels (a linear,
+non-convolutional reference).</li>
+<li>A shallow two-layer CNN (<code>BaselineCNN</code>), the simplest
+neural benchmark.</li>
+</ol>
+<h2 id="planned-neural-architectures">5. Planned neural
+architectures</h2>
+<ul>
+<li><strong>CustomDeepCNN.</strong> A VGG-style network built from
+scratch, with three convolutional blocks (64 → 128 → 256 filters,
+BatchNorm, ReLU, max-pooling) and an FC-512 classifier. We will first
+train it without regularisation to diagnose overfitting. Then we will
+add augmentation (random crop and horizontal flip), dropout, AdamW
+weight decay and a cosine learning-rate schedule.</li>
+<li><strong>Transfer learning.</strong> An ImageNet-pretrained ResNet-18
+with its stem adapted to 32×32 inputs (3×3/stride-1 conv, no max-pool)
+and a new 10-way head, fine-tuned end to end. A from-scratch ResNet-18
+run will isolate the effect of pre-training.</li>
+<li><strong>Loss and optimisers:</strong> cross-entropy with softmax
+output, using Adam, AdamW or SGD with momentum. The checkpoint with the
+best validation accuracy is kept.</li>
+</ul>
+<h2 id="team-roles">6. Team roles</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Member</th>
+<th>Role</th>
+<th>Main responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rawad Medhir</td>
+<td>Modeling &amp; Architecture Lead</td>
+<td>Model design, training loop, tuning, checkpoints</td>
+</tr>
+<tr>
+<td>Mahmoud Salem</td>
+<td>Data &amp; Preprocessing Lead</td>
+<td>Data loading, split, normalization, EDA, augmentation, leakage
+checks</td>
+</tr>
+<tr>
+<td>Hussain Munshi</td>
+<td>Evaluation &amp; Error Analysis Lead</td>
+<td>Metrics, test protocol, confusion matrix, error analysis</td>
+</tr>
+<tr>
+<td>Osama Albadi</td>
+<td>Documentation &amp; Report Lead</td>
+<td>Report structure and writing, figures, references</td>
+</tr>
+<tr>
+<td>Mohammed Alfaheid</td>
+<td>Project Coordinator &amp; QA Lead</td>
+<td>Timeline, meetings, reproducibility, README, presentation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="work-plan">7. Work plan</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Weeks</th>
+<th>Milestone</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Kick-off, environment, dataset download, proposal</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>EDA, split, normalization, leakage checks, data-loading code</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Majority, logistic-regression and shallow-CNN baselines</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>CustomDeepCNN implementation, training and diagnosis</td>
+<td>D4, D5</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td>Improvement experiments: regularisation/augmentation, transfer
+learning, ablation</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Freeze the model; one-time test evaluation; error analysis</td>
+<td>D6</td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>Technical report, slides, demo, contribution record</td>
+<td>D7, D8, D9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risks and mitigation.</strong> CPU-only training is slow. We
+will use short epoch budgets, best-checkpoint selection and pretrained
+weights. Test-set leakage is prevented by a single-use test policy, with
+every tuning decision made on validation data.</p>
+</body>
+</html>

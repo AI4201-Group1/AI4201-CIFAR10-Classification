@@ -1,0 +1,24 @@
+
+@page { size: A4; margin: 17mm 16mm 17mm 16mm; @bottom-center { content: counter(page); } }
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 10.8pt; line-height: 1.4; color: #1a1f2e; max-width: none; margin: 0; }
+h1 { font-family: Cambria, Georgia, serif; font-size: 15pt; color: #14213d; margin: 14px 0 5px; page-break-after: avoid; }
+h2 { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #14213d; margin: 10px 0 4px; page-break-after: avoid; }
+p { margin: 4px 0 6px; text-align: justify; }
+table { border-collapse: collapse; margin: 6px auto 8px; font-size: 8.6pt; page-break-inside: avoid; }
+th { background: #14213d; color: #fff; padding: 3px 5px; text-align: left; }
+td { border-bottom: 1px solid #d5dae3; padding: 2.5px 5px; vertical-align: top; }
+tr:nth-child(even) td { background: #f4f6fa; }
+figure { margin: 6px 0 8px; text-align: center; page-break-inside: avoid; }
+figure img, p > img { max-width: 100%; }
+figcaption, .caption p { font-size: 8.8pt; color: #4a5266; text-align: center; margin-top: 2px; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: #f1f3f7; padding: 0 2px; }
+pre { background: #f1f3f7; padding: 6px; font-size: 8.6pt; white-space: pre-wrap; }
+.titlepage { text-align: center; page-break-after: always; padding-top: 70px; }
+.titlepage h1 { font-size: 22pt; margin: 30px 20px; border: none; }
+.titlepage p { text-align: center; }
+.titlepage table { font-size: 10.5pt; margin: 30px auto; }
+.appendix { page-break-before: always; }
+header#title-block-header { display: none; }
+.doc-title { text-align: center; }
+math { font-size: 105%; }
+header#title-block-header{display:block;text-align:center;} header#title-block-header .title{font-family:Cambria;font-size:18pt;color:#14213d;margin:0} header#title-block-header .subtitle{font-size:12pt;color:#4a5266;margin:2px 0 10px}

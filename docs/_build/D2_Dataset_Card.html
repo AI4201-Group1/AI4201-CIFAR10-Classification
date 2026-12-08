@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>D2 — Dataset Card and Exploratory-Analysis Package</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page { size: A4; margin: 17mm 16mm 17mm 16mm; @bottom-center { content: counter(page); } }body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 10.8pt; line-height: 1.4; color: #1a1f2e; max-width: none; margin: 0; }h1 { font-family: Cambria, Georgia, serif; font-size: 15pt; color: #14213d; margin: 14px 0 5px; page-break-after: avoid; }h2 { font-family: Cambria, Georgia, serif; font-size: 12pt; color: #14213d; margin: 10px 0 4px; page-break-after: avoid; }p { margin: 4px 0 6px; text-align: justify; }table { border-collapse: collapse; margin: 6px auto 8px; font-size: 8.6pt; page-break-inside: avoid; }th { background: #14213d; color: #fff; padding: 3px 5px; text-align: left; }td { border-bottom: 1px solid #d5dae3; padding: 2.5px 5px; vertical-align: top; }tr:nth-child(even) td { background: #f4f6fa; }figure { margin: 6px 0 8px; text-align: center; page-break-inside: avoid; }figure img, p > img { max-width: 100%; }figcaption, .caption p { font-size: 8.8pt; color: #4a5266; text-align: center; margin-top: 2px; }code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: #f1f3f7; padding: 0 2px; }pre { background: #f1f3f7; padding: 6px; font-size: 8.6pt; white-space: pre-wrap; }.titlepage { text-align: center; page-break-after: always; padding-top: 70px; }.titlepage h1 { font-size: 22pt; margin: 30px 20px; border: none; }.titlepage p { text-align: center; }.titlepage table { font-size: 10.5pt; margin: 30px auto; }.appendix { page-break-before: always; }header#title-block-header { display: none; }.doc-title { text-align: center; }math { font-size: 105%; }header#title-block-header{display:block;text-align:center;} header#title-block-header .title{font-family:Cambria;font-size:18pt;color:#14213d;margin:0} header#title-block-header .subtitle{font-size:12pt;color:#4a5266;margin:2px 0 10px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">D2 — Dataset Card and Exploratory-Analysis
+Package</h1>
+<p class="subtitle">CIFAR-10 for low-resolution object recognition ·
+AI4201 Track A</p>
+</header>
+<p>All numbers and figures in this card are produced by sections 2–4 of
+<code>AI4201_Project.ipynb</code>. The figures are in
+<code>results/figures/</code> and the tables in
+<code>results/tables/</code>.</p>
+<h2 id="dataset-card">1. Dataset card</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name / version</td>
+<td>CIFAR-10, python version (<code>cifar-10-python.tar.gz</code>, 163
+MB)</td>
+</tr>
+<tr>
+<td>Creators / source</td>
+<td>A. Krizhevsky, V. Nair, G. Hinton, University of Toronto: <a href="https://www.cs.toronto.edu/~kriz/cifar.html" class="uri">https://www.cs.toronto.edu/~kriz/cifar.html</a></td>
+</tr>
+<tr>
+<td>Access</td>
+<td><code>torchvision.datasets.CIFAR10(root=&quot;./data&quot;, download=True)</code>
+downloads and checksums the archive</td>
+</tr>
+<tr>
+<td>Licence / usage</td>
+<td>Freely available for research and teaching. Cite Krizhevsky (2009).
+<strong>The data are not redistributed in this submission.</strong></td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>60,000 RGB images: 50,000 official training images and 10,000
+official test images</td>
+</tr>
+<tr>
+<td>Sensor / format</td>
+<td>Natural photographs downsampled to <strong>32 × 32 px</strong>, 3
+channels, <code>uint8</code> in [0, 255]</td>
+</tr>
+<tr>
+<td>Classes</td>
+<td>10, mutually exclusive, one label per image, exactly 6,000 per
+class</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>Subset of the <em>80 Million Tiny Images</em> web collection,
+labelled by paid student annotators</td>
+</tr>
+<tr>
+<td>Intended use here</td>
+<td>Benchmark for low-resolution object recognition by a CPU-constrained
+robot perception module</td>
+</tr>
+<tr>
+<td>Out of scope</td>
+<td>Safety certification, people or face recognition, any class outside
+the 10 listed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="label-definitions">2. Label definitions</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Label</th>
+<th>Definition (from the dataset authors) and notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>plane</td>
+<td>Airplanes of all kinds, usually against sky or runway</td>
+</tr>
+<tr>
+<td>1</td>
+<td>car</td>
+<td>Automobiles: sedans, SUVs, etc. <strong>Excludes pickup
+trucks</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>bird</td>
+<td>Any bird species</td>
+</tr>
+<tr>
+<td>3</td>
+<td>cat</td>
+<td>Domestic cats</td>
+</tr>
+<tr>
+<td>4</td>
+<td>deer</td>
+<td>Deer, often in grass or forest</td>
+</tr>
+<tr>
+<td>5</td>
+<td>dog</td>
+<td>Domestic dogs of all breeds</td>
+</tr>
+<tr>
+<td>6</td>
+<td>frog</td>
+<td>Frogs and toads</td>
+</tr>
+<tr>
+<td>7</td>
+<td>horse</td>
+<td>Horses</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ship</td>
+<td>Ships and boats, usually on water</td>
+</tr>
+<tr>
+<td>9</td>
+<td>truck</td>
+<td>Big trucks only. <strong>Excludes pickup trucks</strong> (in neither
+<em>car</em> nor <em>truck</em>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="split-plan">3. Split plan</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Subset</th>
+<th>Source</th>
+<th>Images</th>
+<th>Per class</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>Official train, random permutation (seed 42)</td>
+<td>45,000</td>
+<td>4,468–4,529</td>
+<td>Fit weights and preprocessing statistics</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Official train, remainder</td>
+<td>5,000</td>
+<td>471–532</td>
+<td>Model selection, hyperparameters, checkpointing, temperature and
+threshold fitting</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Official test</td>
+<td>10,000</td>
+<td>1,000</td>
+<td>Used once, after the design is frozen</td>
+</tr>
+</tbody>
+</table>
+<p>The split is generated with
+<code>torch.utils.data.random_split(..., generator=torch.Generator().manual_seed(42))</code>.
+The same indices are reused for the plain and the augmented training
+datasets (this is asserted in the notebook). The classes are close to
+balanced in every split; the exact counts are in
+<code>results/tables/class_distribution.csv</code>.</p>
+<h2 id="exploratory-analysis-figures">4. Exploratory analysis
+(figures)</h2>
+<ul>
+<li><code>class_distribution.png</code>: class counts in the train,
+validation and test splits.</li>
+<li><code>sample_images.png</code>: 8 random training images per class.
+They vary widely within each class in pose, scale, background, colour
+and occlusion.</li>
+<li><code>eda_pixel_statistics.png</code>: per-channel intensity
+histograms of train and test (the two distributions are almost
+identical, so no covariate shift is expected) and the mean image of each
+class. The mean images show strong <strong>context priors</strong>: blue
+backgrounds for plane and ship, green or brown backgrounds for deer,
+frog and horse.</li>
+<li><code>augmentation_examples.png</code>: the training-time
+augmentations applied to real images.</li>
+</ul>
+<h2 id="integrity-missing-corrupt-and-problem-cases">5. Integrity:
+missing, corrupt and problem cases</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing files / unreadable batches</td>
+<td>none (<code>torchvision</code> MD5 checksum passes)</td>
+</tr>
+<tr>
+<td>NaN values, wrong shape or dtype</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Labels outside 0–9</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Constant (blank) images</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Very low-contrast images (pixel σ &lt; 10)</td>
+<td>1 (train). Valid but hard, so <strong>kept</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="preprocessing-plan">6. Preprocessing plan</h2>
+<ol type="1">
+<li><code>ToTensor</code>: converts <code>uint8</code> HWC [0, 255] to
+<code>float32</code> CHW [0, 1].</li>
+<li><strong>No resizing.</strong> The native 32 × 32 resolution is the
+deployment resolution. The ResNet stem is adapted to it instead of
+up-sampling the images.</li>
+<li><code>Normalize(mean, std)</code> per channel, with the statistics
+<strong>fitted on the 45,000 training images only</strong>: mean =
+(0.4917, 0.4823, 0.4467), std = (0.2471, 0.2435, 0.2616). The same
+constants are applied to validation, test and deployment inputs. They
+are stored in <code>results/logs/normalization_stats.json</code>.</li>
+<li>Augmentation, applied to training data only (Experiments 3–5):
+<code>RandomCrop(32, padding=4)</code> and
+<code>RandomHorizontalFlip(0.5)</code>. Vertical flips, rotations and
+strong colour jitter are excluded because they produce physically
+implausible images.</li>
+<li>Labels are integer-encoded 0–9 and consumed directly by
+<code>CrossEntropyLoss</code>.</li>
+<li>For the PCA + logistic-regression baseline,
+<code>StandardScaler</code> and <code>PCA</code> are fitted on the
+training subset only.</li>
+</ol>
+<h2 id="leakage-checks">7. Leakage checks</h2>
+<p>CIFAR-10 has no subject, machine or video identifiers, so the leakage
+risks are overlapping indices, exact duplicates and near-duplicates.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index overlap train ∩ validation</td>
+<td>0 (asserted)</td>
+</tr>
+<tr>
+<td>Exact duplicates (MD5 of pixels) within or across splits</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Near-duplicate candidates (cosine similarity ≥ 0.985 of mean-centred
+8×8 thumbnails), test → train</td>
+<td>53 (0.53 %), of which almost all share the label</td>
+</tr>
+<tr>
+<td>Near-duplicate candidates, validation → train</td>
+<td>26 (0.52 %)</td>
+</tr>
+<tr>
+<td>Preprocessing statistics fitted on train only</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Test set used for any tuning or selection</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The near-duplicates cannot be removed without changing the benchmark.
+Instead, the final report gives the test accuracy <strong>with and
+without</strong> them (notebook §9.1), which shows the headline result
+is not inflated by memorisation.</p>
+<h2 id="limitations">8. Limitations</h2>
+<p>The images are curated, centred and well exposed, with no sensor
+noise, motion blur or occlusion of the kind a real embedded camera
+produces (see the robustness study in notebook §10.5). At 32 × 32 px,
+the fine features that separate cat from dog are near the limit of what
+the image can show. The images were collected from the web around 2008,
+so they reflect that era’s object appearance and photographic bias.</p>
+<h2 id="reproducible-data-loading-code">9. Reproducible data-loading
+code</h2>
+<p>Notebook §2 and §4. In short:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>full <span class="op">=</span> torchvision.datasets.CIFAR10(<span class="st">&quot;./data&quot;</span>, train<span class="op">=</span><span class="va">True</span>, download<span class="op">=</span><span class="va">True</span>, transform<span class="op">=</span>transforms.ToTensor())</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>train_subset, val_subset <span class="op">=</span> random_split(full, [<span class="dv">45000</span>, <span class="dv">5000</span>], generator<span class="op">=</span>torch.Generator().manual_seed(<span class="dv">42</span>))</span></code></pre></div>
+</body>
+</html>

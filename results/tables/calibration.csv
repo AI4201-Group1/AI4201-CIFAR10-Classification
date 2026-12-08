@@ -1,0 +1,3 @@
+setting,ece_percent,nll
+Uncalibrated (T = 1),2.16,0.2063
+"Temperature-scaled (T = 1.347, fitted on val)",0.53,0.1930

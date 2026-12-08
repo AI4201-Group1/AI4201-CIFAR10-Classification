@@ -1,0 +1,9 @@
+check,count
+Index overlap train ∩ val,0
+Exact duplicates within train,0
+Exact duplicates within test,0
+Exact duplicates train ∩ val,0
+Exact duplicates train ∩ test,0
+Exact duplicates val ∩ test,0
+Near-duplicate candidates test→train (cos ≥ 0.985),53
+Near-duplicate candidates val→train (cos ≥ 0.985),26

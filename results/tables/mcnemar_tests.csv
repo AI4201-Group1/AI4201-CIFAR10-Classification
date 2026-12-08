@@ -1,0 +1,6 @@
+Comparison (A vs B),"A right, B wrong","A wrong, B right",Δ acc (pp),McNemar p-value
+Exp 2 · CustomDeepCNN (raw) vs Exp 1 · BaselineCNN,1956,551,+14.05,2.72e-183
+Exp 3 · CustomDeepCNN (improved) vs Exp 2 · CustomDeepCNN (raw),781,627,+1.54,4.48e-05
+Exp 4 · ResNet-18 pretrained vs Exp 3 · CustomDeepCNN (improved),1222,206,+10.16,7.62e-176
+Exp 4 · ResNet-18 pretrained vs Exp 5 · ResNet-18 scratch (ablation),1359,204,+11.55,1.93e-209
+Exp 5 · ResNet-18 scratch (ablation) vs Exp 3 · CustomDeepCNN (improved),494,633,-1.39,3.86e-05

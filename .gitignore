@@ -1,0 +1,14 @@
+# CIFAR-10 is downloaded automatically by torchvision; its licence does not allow redistribution
+data/
+
+# Old drafts and build artefacts
+_old_drafts/
+tools/node_modules/
+results/logs/finalize_run.log
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+
+# Submitted to the instructor directly, not published
+docs/D9_Team_Contribution_and_Meeting_Log.md

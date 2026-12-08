@@ -1,0 +1,54 @@
+=== 1. Training Baseline Model ===
+Epoch [1/5] | Train Loss: 1.5203, Acc: 45.57% | Val Loss: 1.2721, Acc: 54.84%
+Epoch [2/5] | Train Loss: 1.1766, Acc: 58.38% | Val Loss: 1.0994, Acc: 60.86%
+Epoch [3/5] | Train Loss: 1.0315, Acc: 63.88% | Val Loss: 1.0179, Acc: 63.60%
+Epoch [4/5] | Train Loss: 0.9247, Acc: 67.99% | Val Loss: 0.9417, Acc: 67.16%
+Epoch [5/5] | Train Loss: 0.8417, Acc: 70.78% | Val Loss: 0.9110, Acc: 67.96%
+--> Finished in 90.8s | Best Val Acc: 67.96%
+
+=== 2. Training Main Model (Custom CNN - No Aug) ===
+Epoch [1/8] | Train Loss: 1.3384, Acc: 51.86% | Val Loss: 1.0078, Acc: 63.66%
+Epoch [2/8] | Train Loss: 0.8050, Acc: 71.33% | Val Loss: 0.8303, Acc: 70.72%
+Epoch [3/8] | Train Loss: 0.6168, Acc: 78.42% | Val Loss: 0.7161, Acc: 75.22%
+Epoch [4/8] | Train Loss: 0.5010, Acc: 82.35% | Val Loss: 0.6548, Acc: 77.86%
+Epoch [5/8] | Train Loss: 0.4066, Acc: 85.80% | Val Loss: 0.6913, Acc: 77.76%
+Epoch [6/8] | Train Loss: 0.3311, Acc: 88.63% | Val Loss: 0.5243, Acc: 82.48%
+Epoch [7/8] | Train Loss: 0.2645, Acc: 90.83% | Val Loss: 0.6672, Acc: 78.88%
+Epoch [8/8] | Train Loss: 0.2077, Acc: 92.54% | Val Loss: 0.5566, Acc: 82.68%
+--> Finished in 1651.1s | Best Val Acc: 82.68%
+
+=== 3. Improvement 1: Data Augmentation + Regularization ===
+Epoch [1/10] | Train Loss: 1.6207, Acc: 40.33% | Val Loss: 1.1479, Acc: 57.76%
+Epoch [2/10] | Train Loss: 1.1680, Acc: 57.99% | Val Loss: 1.0269, Acc: 63.52%
+Epoch [3/10] | Train Loss: 0.9684, Acc: 65.48% | Val Loss: 0.9166, Acc: 67.80%
+Epoch [4/10] | Train Loss: 0.8454, Acc: 70.36% | Val Loss: 0.7435, Acc: 73.70%
+Epoch [5/10] | Train Loss: 0.7599, Acc: 73.62% | Val Loss: 0.7440, Acc: 74.36%
+Epoch [6/10] | Train Loss: 0.6906, Acc: 76.12% | Val Loss: 0.7061, Acc: 74.78%
+Epoch [7/10] | Train Loss: 0.6240, Acc: 78.23% | Val Loss: 0.5930, Acc: 78.48%
+Epoch [8/10] | Train Loss: 0.5714, Acc: 80.44% | Val Loss: 0.5176, Acc: 82.12%
+Epoch [9/10] | Train Loss: 0.5290, Acc: 81.79% | Val Loss: 0.4719, Acc: 83.12%
+Epoch [10/10] | Train Loss: 0.5036, Acc: 82.73% | Val Loss: 0.4628, Acc: 83.52%
+--> Finished in 2125.9s | Best Val Acc: 83.52%
+
+=== 4. Improvement 2: Transfer Learning (ResNet-18) ===
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to C:\Users\Rudy/.cache\torch\hub\checkpoints\resnet18-f37072fd.pth
+100%|█████████████████████████████████████████████████████████████████████████████| 44.7M/44.7M [00:11<00:00, 4.14MB/s]
+Epoch [1/8] | Train Loss: 0.8284, Acc: 71.17% | Val Loss: 0.5118, Acc: 82.18%
+Epoch [2/8] | Train Loss: 0.3908, Acc: 86.59% | Val Loss: 0.3924, Acc: 86.34%
+Epoch [3/8] | Train Loss: 0.2700, Acc: 90.61% | Val Loss: 0.3064, Acc: 89.84%
+Epoch [4/8] | Train Loss: 0.2003, Acc: 93.04% | Val Loss: 0.2610, Acc: 90.84%
+Epoch [5/8] | Train Loss: 0.1436, Acc: 95.09% | Val Loss: 0.2364, Acc: 92.18%
+Epoch [6/8] | Train Loss: 0.1072, Acc: 96.26% | Val Loss: 0.2057, Acc: 92.90%
+Epoch [7/8] | Train Loss: 0.0812, Acc: 97.31% | Val Loss: 0.2019, Acc: 93.44%
+Epoch [8/8] | Train Loss: 0.0704, Acc: 97.73% | Val Loss: 0.2006, Acc: 93.64%
+--> Finished in 6875.4s | Best Val Acc: 93.64%
+
+
+=======================================================
+Model / Experiment           | Best Val Acc | Time (s)
+=======================================================
+1. Baseline CNN              |      67.96% |    90.8s
+2. Main CNN (Raw)            |      82.68% |  1651.1s
+3. Improved Custom CNN       |      83.52% |  2125.9s
+4. ResNet-18 (Transfer)      |      93.64% |  6875.4s
+=======================================================

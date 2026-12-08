@@ -1,0 +1,9 @@
+condition,custom_improved,resnet18_scratch,resnet18
+clean,82.00,81.20,93.30
+Gaussian noise σ=0.04,68.15,76.65,79.50
+Gaussian noise σ=0.08,36.25,53.15,47.80
+Blur σ=0.8,59.75,65.55,73.30
+Blur σ=1.5,32.35,36.75,22.65
+Under-exposed ×0.5,77.30,73.50,91.60
+Over-exposed ×1.6,76.50,75.40,89.40
+Low contrast ×0.4,65.30,60.30,86.60

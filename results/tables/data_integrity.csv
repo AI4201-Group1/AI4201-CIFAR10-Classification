@@ -1,0 +1,4 @@
+Split,N,Shape,dtype,min,max,Label range,NaN values,Constant images,Very low-contrast (σ<10)
+train,45000,"(32, 32, 3)",uint8,0,255,0–9,0,0,1
+val,5000,"(32, 32, 3)",uint8,0,255,0–9,0,0,0
+test,10000,"(32, 32, 3)",uint8,0,255,0–9,0,0,0

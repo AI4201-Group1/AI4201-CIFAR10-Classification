@@ -1,0 +1,9 @@
+test_index,true,pred,confidence,top2_margin
+2405,cat,frog,1.000,1.000
+9227,car,truck,1.000,1.000
+4784,plane,ship,1.000,1.000
+1935,frog,bird,1.000,1.000
+5458,cat,frog,1.000,1.000
+4965,cat,deer,1.000,0.999
+7099,cat,dog,1.000,0.999
+7797,cat,frog,1.000,0.999
