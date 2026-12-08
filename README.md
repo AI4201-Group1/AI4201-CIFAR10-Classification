@@ -56,7 +56,8 @@ Requirements: Python 3.13 (3.10 or later should work), about 1 GB of disk space.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate              |   source .venv/bin/activate  (Linux/macOS)
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # Linux/macOS
 pip install -r requirements.txt
 ```
 
