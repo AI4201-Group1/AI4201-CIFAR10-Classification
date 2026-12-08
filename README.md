@@ -1,7 +1,7 @@
 # AI4201 — Natural Object Recognition on CIFAR-10 with Custom CNNs and Transfer Learning
 
 **Course:** AI4201 Machine Learning for Engineering · **Track:** A — Image Classification
-**Program:** Bachelor of Mechatronics Engineering, Department of Computer Science and Artificial Intelligence
+**Program:** Bachelor of Mechatronics Engineering, Department of Computer Science and Artificial Intelligence 
 **Team:** Rawad Medhir · Mahmoud Salem · Hussain Munshi · Osama Albadi · Mohammed Alfaheid
 **Repository:** https://github.com/AI4201-Group1/AI4201-CIFAR10-Classification
 **Report:** [`docs/D7_Final_Technical_Report.pdf`](docs/D7_Final_Technical_Report.pdf) · **Slides:** [`docs/D8_Presentation.pptx`](docs/D8_Presentation.pptx)
