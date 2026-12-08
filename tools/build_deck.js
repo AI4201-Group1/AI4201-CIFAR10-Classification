@@ -1,4 +1,3 @@
-// Builds docs/D8_Presentation.pptx from results/ (numbers are read, never typed).
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -31,7 +30,7 @@ const THEME = {
 const HEX = THEME.colors;
 
 const pres = new pptxgen();
-pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
+pres.layout = "LAYOUT_WIDE"; 
 pres.title = "AI4201 — CIFAR-10 Object Recognition";
 pres.author = "AI4201 Group (Medhir, Salem, Munshi, Albadi, Alfaheid)";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
@@ -87,7 +86,6 @@ const ORDER = ["majority", "logreg", "baseline", "main_no_aug", "custom_improved
 const LABEL = { majority: "Majority", logreg: "PCA+LogReg", baseline: "Baseline CNN", main_no_aug: "Custom CNN (raw)",
   custom_improved: "Custom CNN (improved)", resnet18_scratch: "ResNet-18 scratch", resnet18: "ResNet-18 pretrained" };
 
-// 1 ── Title
 pres.addSection({ title: "Introduction" });
 let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Introduction" });
 s.addText("Seeing small: low-resolution object recognition for embedded robots", { placeholder: "title" });
@@ -98,7 +96,6 @@ s.addText([
 ], { placeholder: "body" });
 s.addNotes("Speaker: Mohammed Alfaheid (≈30 s). Introduce the team and roles. One-sentence pitch: we built and stress-tested a 32x32 image classifier that a CPU-only robot could actually use, and we will show where it fails and how we make it fail safely.");
 
-// 2 ── Problem
 s = content("Introduction", "The robot sees 32×32 crops and must act on them",
   "Speaker: Osama Albadi (≈45 s). Explain the engineering decision: class -> action. Constraints: tiny crops, CPU-only, errors propagate to control. Hence we care about per-class errors and confidence, not only accuracy.");
 const probs = [
@@ -115,7 +112,7 @@ probs.forEach(([h, t], i) => {
 });
 img(s, "sample_images.png", 8.4, 1.45, 4.3, 5.3, "CIFAR-10 sample grid");
 
-// 3 ── Dataset & leakage
+// Dataset & leakage
 pres.addSection({ title: "Data" });
 const leak = csv("leakage_checks.csv").rows;
 const nd = leak.find((r) => r[0].startsWith("Near-duplicate candidates test"))[1];
@@ -133,14 +130,14 @@ bullets(s, ["Normalisation mean/std fitted on the 45k training images only",
   "Augmentation (train only): random crop ±4 px + horizontal flip",
   "No vertical flips or colour jitter: they create physically implausible images"], 0.6, 5.0, 12.1, 1.7, 15);
 
-// 4 ── EDA
+// EDA
 s = content("Data", "EDA: the classes carry strong background priors",
   "Speaker: Mahmoud Salem (≈30 s). Train and test intensity distributions match (no covariate shift). The class-mean images show blue for plane/ship and green-brown for animals — a shortcut the network could learn. We check this later with Grad-CAM.");
 img(s, "eda_pixel_statistics.png", 0.6, 1.55, 12.1, 3.9, "Pixel statistics and class mean images");
 bullets(s, ["Train/test intensity histograms overlap → no covariate shift between splits",
   "Mean images: blue sky/water for plane & ship, green/brown for deer, frog, horse → possible shortcut learning (tested in error analysis)"], 0.6, 5.6, 12.1, 1.2, 15);
 
-// 5 ── Baselines
+// Baselines
 pres.addSection({ title: "Models" });
 s = content("Models", "Baselines set the bar: a linear model cannot see local shape",
   "Speaker: Hussain Munshi (≈1 min). Majority class = 10 percent floor. PCA plus logistic regression on raw pixels, tuned on validation, reaches about " + f2(M.logreg.test_acc) + " percent. It does okay on classes with a distinctive colour layout and fails on animals that differ in local shape — the motivation for convolution.");
@@ -156,14 +153,14 @@ bullets(s, [`Majority class: ${f2(M.majority.test_acc)} % — the floor`,
   `Shallow CNN: ${f2(M.baseline.test_acc)} % — local, translation-invariant filters add about ${Math.round(M.baseline.test_acc - M.logreg.test_acc)} points`],
   8.85, 2.25, 3.7, 4.2, 14);
 
-// 6 ── Architectures
+//  Architectures
 s = content("Models", "Three CNN designs, from 0.5 M to 11 M parameters",
   "Speaker: Rawad Medhir (≈1 min). Walk through the diagrams. Key design choice: the ImageNet ResNet stem downsamples 4x, which would leave a 1x1 map at layer4; we replaced it with a 3x3 stride-1 conv and removed max-pool so layer4 still sees 4x4. Loss: softmax + cross-entropy for all models.");
 img(s, "architecture_diagrams.png", 0.6, 1.45, 12.1, 4.6, "Architecture diagrams");
 bullets(s, ["Output: 10 logits → softmax; loss: cross-entropy. Activation: ReLU; BatchNorm in the custom and ResNet models",
   "ResNet-18 stem adapted to 32×32: 3×3 stride-1 conv, no max-pool (keeps 4×4 maps at layer4 instead of 1×1)"], 0.6, 6.1, 12.1, 0.85, 14);
 
-// 7 ── Diagnosis
+//  Diagnosis
 pres.addSection({ title: "Diagnosis" });
 const diag = csv("diagnosis_table.csv").rows;
 const dRaw = diag.find((r) => r[0].includes("raw")), dImp = diag.find((r) => r[0].includes("improved"));
@@ -180,7 +177,7 @@ probsD.forEach(([h, t, col], i) => {
   s.addText(t, { x: x + 0.2, y: 5.8, w: 3.5, h: 0.95, fontSize: 13, color: C.text1, margin: 0, isTextBox: true, valign: "top" });
 });
 
-// 8 ── Improvements
+//  Improvements
 s = content("Diagnosis", "Improvement study: what helped, and what did not",
   "Speaker: Rawad Medhir (≈1 min). Improvement 1 (augmentation, dropout, AdamW, cosine) fixed overfitting but gave little accuracy in budget. Improvement 2, transfer learning, gave the big jump. The ablation (ResNet from scratch, same recipe) separates architecture from pre-training. McNemar tests show the differences are statistically significant.");
 const mc = csv("mcnemar_tests.csv").rows;
@@ -204,7 +201,7 @@ s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [4.2, 2.6, 1.5, 1.4, 2.4], fo
 s.addText("p-values from exact McNemar tests on paired test predictions; decisions themselves were taken on validation accuracy only.",
   { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 12, italic: true, color: "4A5266", margin: 0, isTextBox: true });
 
-// 9 ── Final results
+//  Final results
 pres.addSection({ title: "Results" });
 s = content("Results", "Final model: 93.5 % on 10,000 unseen images",
   "Speaker: Hussain Munshi (≈45 s). Frozen ResNet-18 chosen on validation, evaluated once. Accuracy and macro-F1 almost equal → balanced performance. Confidence interval from 2000 bootstrap resamples. Removing near-duplicates does not change the result → not memorisation.");
@@ -213,7 +210,7 @@ stat(s, 0.6, 3.25, 3.0, `${f2(fin.test_f1)} %`, `macro-F1\n95 % CI ${f2(fin.test
 stat(s, 0.6, 4.9, 3.0, `${f2(fin.test_acc_dedup)} %`, "accuracy with near-duplicates removed", C.accent2, "stat-dedup");
 img(s, "confusion_matrix.png", 3.9, 1.5, 8.8, 5.3, "Confusion matrix");
 
-// 10 ── Error analysis
+// Error analysis
 const tc = csv("top_confusions.csv").rows;
 s = content("Results", "Errors concentrate in visually similar pairs",
   "Speaker: Hussain Munshi (≈1 min). Top confusion pairs. Cat-dog is the largest: details are a few pixels at 32x32. Vehicle errors are boxy cars vs trucks. Plane-ship: in several errors Grad-CAM heat sits on sky/water — suggestive of partial shortcut learning (correct cases are mixed, so we do not overclaim). Engineering consequence depends on the pair, so error budgets should be per pair.");
@@ -227,7 +224,7 @@ s.addTable(tcRows, { x: 8.4, y: 1.55, w: 4.3, colW: [2.3, 1.0, 1.0], fontSize: 1
 s.addText("Animal↔animal and vehicle↔vehicle confusions dominate; animal↔vehicle errors are rare — the model fails safely in the coarse sense.",
   { x: 8.4, y: 4.75, w: 4.3, h: 1.6, fontSize: 14, color: C.text1, margin: 0, isTextBox: true, valign: "top" });
 
-// 11 ── Calibration & robustness
+// Calibration & robustness
 const cal = csv("calibration.csv").rows, sel = csv("selective_prediction.csv").rows;
 const s99 = sel.find((r) => r[0].startsWith("99.0"));
 s = content("Results", "Knowing when it is wrong: calibration, fallback, robustness",
@@ -244,7 +241,7 @@ s.addText([{ text: `${s99[2]}`, options: { fontSize: 30, bold: true, color: HEX.
   { text: `of test images accepted at ${s99[3]} accuracy (τ chosen on validation); the rest trigger a safe fallback`, options: { fontSize: 13, color: "4A5266" } }],
   { x: 9.1, y: 4.95, w: 3.6, h: 1.95, margin: 0, isTextBox: true, valign: "top" });
 
-// 12 ── Demo
+// Demo
 pres.addSection({ title: "Demo and reflection" });
 s = content("Demo and reflection", "Demo: predictions on unseen images",
   "Speaker: Mohammed Alfaheid (≈1 min). Live: run `python predict.py --demo 12` and `python predict.py --image <photo>` from the project folder. If live demo fails, use this slide (recorded output from the notebook). Point out the UNCERTAIN fallback output.");
@@ -257,7 +254,7 @@ img(s, "demo_predictions.png", 0.6, 1.4, 12.1, 4.45, "Demo predictions");
   s.addText(cmd, { x: x + 0.15, y: 6.38, w: 3.6, h: 0.38, fontSize: 12, fontFace: "Courier New", color: C.text1, margin: 0, isTextBox: true });
 });
 
-// 13 ── Engineering reflection
+// Engineering reflection
 s = content("Demo and reflection", "Engineering reflection: deployability and risk",
   "Speaker: Osama Albadi (≈45 s). Trade-off: ResNet is most accurate but 45 MB and much more compute; the custom CNN is about 4x smaller. CPU latency numbers measured. Data limits: curated images, no noise. Safety: per-pair error budgets, calibrated fallback.");
 const dep = [["resnet18", "ResNet-18 pretrained"], ["custom_improved", "Custom CNN (improved)"], ["baseline", "Baseline CNN"]];
@@ -274,7 +271,7 @@ refl.forEach(([h, t], i) => {
   s.addText(t, { x: x + 0.2, y: 4.5, w: 3.5, h: 2.1, fontSize: 14, color: C.text1, margin: 0, isTextBox: true, valign: "top" });
 });
 
-// 14 ── Conclusion
+// Conclusion
 s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Demo and reflection" });
 s.addText("What worked, what did not, what next", { placeholder: "title" });
 s.addText([
