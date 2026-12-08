@@ -1,17 +1,3 @@
-"""
-AI4201 - CIFAR-10 inference with the frozen, adapted ResNet-18 (final model).
-
-Examples (run from the project root):
-    python predict.py --image path/to/photo.jpg          # classify your own image(s)
-    python predict.py --image a.png b.png c.png
-    python predict.py --demo 12                           # 12 random unseen CIFAR-10 test images
-    python predict.py --evaluate                          # reproduce the held-out test metrics
-
-Any input image is converted to RGB and resized to 32x32 (the model's native resolution).
-The script reads results/logs/deployment_config.json (normalisation statistics fitted on the training
-subset, the temperature fitted on validation data and the 99 %-accuracy confidence threshold);
-predictions below that threshold are reported as UNCERTAIN so a safe fallback can be triggered.
-"""
 import argparse
 import json
 import os
