@@ -65,12 +65,12 @@ accuracy within a CPU budget of no more than 10 epochs per model.
 | Weeks | Milestone | Deliverable |
 |---|---|---|
 | 1–2 | Kick-off, environment, dataset download, proposal | D1 |
-| 3–4 | EDA, split, normalization, leakage checks, data-loading code | D2 |
-| 5 | Majority, logistic-regression and shallow-CNN baselines | D3 |
-| 6–7 | CustomDeepCNN implementation, training and diagnosis | D4, D5 |
-| 8–9 | Improvement experiments: regularisation/augmentation, transfer learning, ablation | D5 |
-| 10 | Freeze the model; one-time test evaluation; error analysis | D6 |
-| 11–12 | Technical report, slides, demo, contribution record | D7, D8, D9 |
+| 3 | EDA, split, normalization, leakage checks, data-loading code | D2 |
+| 4 | Majority, logistic-regression and shallow-CNN baselines | D3 |
+| 4 | CustomDeepCNN implementation, training and diagnosis | D4, D5 |
+| 5 | Improvement experiments: regularisation/augmentation, transfer learning, ablation | D5 |
+| 6 | Freeze the model; one-time test evaluation; error analysis | D6 |
+| 7 | Technical report, slides, demo, contribution record | D7, D8, D9 |
 
 **Risks and mitigation.** CPU-only training is slow. We will use short epoch budgets, best-checkpoint selection and
 pretrained weights. Test-set leakage is prevented by a single-use test policy, with every tuning decision made on
